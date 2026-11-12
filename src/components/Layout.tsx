@@ -1,5 +1,6 @@
 import { useLocation } from "react-router-dom";
 import Navbar from "./Navbar";
+import ConvocationPopup from "./ConvocationPopup";
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
   const location = useLocation();
@@ -9,6 +10,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
     <>
       <Navbar />
       <main className="pt-12 lg:pt-[6.5rem]">{children}</main>
+      <ConvocationPopup />
     </>
   );
 };

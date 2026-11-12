@@ -6,10 +6,6 @@ import logo from "@/assets/logo.png";
 import universityActPdf from "@/assets/pdfs/KOHSAR-UNIVERSITY-ACT.pdf";
 import circularSpringPdf from "@/assets/pdfs/Circular-Regarding-spring-semester.pdf";
 import alumniFormPdf from "@/assets/pdfs/Alumni Registration from.pdf";
-import teachingFormDocx from "@/assets/pdfs/TEACHING POSTIONS APPLICATION FORM FOR KUM .docx";
-import teachingFormPdf from "@/assets/pdfs/TEACHING POSTIONS APPLICATION FORM FOR KUM .pdf";
-import visitingAdPdf from "@/assets/pdfs/Visiting Ad/Visistaing Ad.pdf";
-import dplAdvertisementPdf from "@/assets/pdfs/DPL Advertisement/DPL Advertisment.pdf";
 
 // ORIC PDFs - Downloads
 import oricDlHjrs21_22 from "@/assets/ORIC Website/Downloads/HJRS  2021-22.pdf";
@@ -72,39 +68,7 @@ const topBarLinks = [
   { label: "Guest House", path: "/guest-house" },
   { label: "Library", path: "/library" },
   { label: "Downloads", path: "/downloads" },
-  {
-    label: "Jobs",
-    path: "#",
-    dropdown: [
-      {
-        label: "Teaching Positions List",
-        path: "/jobs/teaching-positions",
-        icon: GraduationCap,
-      },
-      {
-        label: "Non Teaching 1 to 16 List",
-        path: "/jobs/non-teaching-positions",
-        icon: Briefcase,
-      },
-      {
-        label: "Administrative Positions List",
-        path: "/jobs/administrative-positions",
-        icon: Building2,
-      },
-      {
-        label: "Visiting Ad",
-        path: visitingAdPdf,
-        icon: FileText,
-        isExternal: true,
-      },
-      {
-        label: "DPL Advertisement",
-        path: dplAdvertisementPdf,
-        icon: FileText,
-        isExternal: true,
-      },
-    ],
-  },
+  { label: "Jobs", path: "/jobs" },
   { label: "Alumni", path: alumniFormPdf, isExternal: true },
   { label: "Convocation", path: "https://forms.gle/qqbMMmdCaTJxUMhJ7", isExternal: true },
 ];
@@ -216,18 +180,7 @@ const mainNavItems = [
           { label: "Protection Against Harassment", path: "/policy-protection-harassment" },
         ]
       },
-      {
-        label: "Jobs",
-        path: "#jobs",
-        icon: Briefcase,
-        nested: [
-          { label: "Teaching Positions List", path: "/jobs/teaching-positions" },
-          { label: "Non Teaching 1 to 16 List", path: "/jobs/non-teaching-positions" },
-          { label: "Administrative Positions List", path: "/jobs/administrative-positions" },
-          { label: "Visiting Ad", path: "/jobs-visiting-ad", isExternal: true },
-          { label: "DPL Advertisement", path: "/jobs-dpl-advertisement", isExternal: true },
-        ],
-      },
+      { label: "Jobs", path: "/jobs", icon: Briefcase },
     ]
   },
   {
@@ -390,8 +343,6 @@ const Navbar = () => {
   const [hoveredDropdown, setHoveredDropdown] = useState<string | null>(null);
   const [hoveredNestedItem, setHoveredNestedItem] = useState<string | null>(null);
   const [hoveredDeepNestedItem, setHoveredDeepNestedItem] = useState<string | null>(null);
-  const [hoveredTopBar, setHoveredTopBar] = useState<string | null>(null);
-  const [openMobileTopJobs, setOpenMobileTopJobs] = useState(false);
   const location = useLocation();
   const isHomePage = location.pathname === "/";
 
@@ -406,8 +357,6 @@ const Navbar = () => {
     setOpenSubmenu(null);
     setOpenNestedSubmenu(null);
     setOpenDeepNestedSubmenu(null);
-    setHoveredTopBar(null);
-    setOpenMobileTopJobs(false);
   }, [location.pathname]);
 
   const navClasses = "shadow-lg bg-primary";
@@ -428,22 +377,6 @@ const Navbar = () => {
 
   const handleNestedPdfClick = (pdfPath: string) => {
     if (pdfPath === "/circular-spring-semester") window.open(circularSpringPdf, "_blank");
-    // Jobs forms
-    else if (pdfPath === "/jobs-teaching-docx") {
-      const link = document.createElement("a");
-      link.href = teachingFormDocx;
-      link.download = "TEACHING POSTIONS APPLICATION FORM FOR KUM .docx";
-      link.click();
-    }
-    else if (pdfPath === "/jobs-teaching-pdf") {
-      window.open(teachingFormPdf, "_blank");
-    }
-    else if (pdfPath === "/jobs-visiting-ad") {
-      window.open(visitingAdPdf, "_blank");
-    }
-    else if (pdfPath === "/jobs-dpl-advertisement") {
-      window.open(dplAdvertisementPdf, "_blank");
-    }
     // ORIC Downloads
     else if (pdfPath === "/oric-dl-hjrs-21-22") window.open(oricDlHjrs21_22, "_blank");
     else if (pdfPath === "/oric-dl-hjrs-20-21") window.open(oricDlHjrs20_21, "_blank");
@@ -496,89 +429,21 @@ const Navbar = () => {
             <span className="font-serif text-lg hidden sm:inline">Kohsar University Murree</span>
           </Link>
           <div className="hidden md:flex items-center gap-1">
-            {topBarLinks.map((link) => {
-              if (link.dropdown) {
-                return (
-                  <div
-                    key={link.label}
-                    className="relative py-2"
-                    onMouseEnter={() => setHoveredTopBar(link.label)}
-                    onMouseLeave={() => setHoveredTopBar(null)}
-                  >
-                    <button
-                      type="button"
-                      className={`text-sm px-2.5 py-1 rounded transition-colors flex items-center gap-1 font-medium cursor-pointer ${hoveredTopBar === link.label
-                        ? "text-accent bg-primary-foreground/10"
-                        : "text-primary-foreground/75 hover:text-accent"
-                        }`}
-                    >
-                      {link.label}
-                      <ChevronDown
-                        className={`h-3.5 w-3.5 transition-transform duration-200 ${hoveredTopBar === link.label ? "rotate-180" : ""
-                          }`}
-                      />
-                    </button>
-
-                    {hoveredTopBar === link.label && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 10 }}
-                        transition={{ duration: 0.15 }}
-                        className="absolute right-0 top-full mt-0 w-max min-w-[200px] bg-white border border-border shadow-xl z-50 py-2"
-                      >
-                        {link.dropdown.map((subItem) => {
-                          const Icon = (subItem as any).icon || GraduationCap;
-                          return subItem.isExternal ? (
-                            <a
-                              key={subItem.label}
-                              href={subItem.path}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={() => setHoveredTopBar(null)}
-                              className="w-full text-left px-4 py-2.5 flex items-center gap-3 hover:bg-primary/5 transition-colors group"
-                            >
-                              <Icon className="h-4 w-4 text-primary flex-shrink-0" />
-                              <span className="text-base text-foreground group-hover:text-accent transition-colors">
-                                {subItem.label}
-                              </span>
-                            </a>
-                          ) : (
-                            <Link
-                              key={subItem.label}
-                              to={subItem.path}
-                              onClick={() => setHoveredTopBar(null)}
-                              className="w-full text-left px-4 py-2.5 flex items-center gap-3 hover:bg-primary/5 transition-colors group"
-                            >
-                              <Icon className="h-4 w-4 text-primary flex-shrink-0" />
-                              <span className="text-base text-foreground group-hover:text-accent transition-colors">
-                                {subItem.label}
-                              </span>
-                            </Link>
-                          );
-                        })}
-                      </motion.div>
-                    )}
-                  </div>
-                );
-              }
-
-              return (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  onClick={(e) => {
-                    if (link.isExternal) {
-                      e.preventDefault();
-                      window.open(link.path, "_blank");
-                    }
-                  }}
-                  className="text-sm text-primary-foreground/70 px-2 py-1 transition-colors hover:text-accent font-medium"
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
+            {topBarLinks.map((link) => (
+              <Link
+                key={link.path}
+                to={link.path}
+                onClick={(e) => {
+                  if (link.isExternal) {
+                    e.preventDefault();
+                    window.open(link.path, "_blank");
+                  }
+                }}
+                className="text-sm text-primary-foreground/70 px-2 py-1 transition-colors hover:text-accent font-medium"
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -735,92 +600,22 @@ const Navbar = () => {
               {/* Top bar links on mobile */}
               <div className="pb-3 border-b border-primary-foreground/10 mb-2 space-y-2">
                 <div className="flex flex-wrap gap-2">
-                  {topBarLinks.map((link) => {
-                    if (link.dropdown) {
-                      return (
-                        <button
-                          key={link.label}
-                          onClick={() => setOpenMobileTopJobs(!openMobileTopJobs)}
-                          className="text-sm text-primary-foreground/80 px-2.5 py-1 rounded bg-primary-foreground/10 hover:bg-primary-foreground/20 transition-colors flex items-center gap-1 hover:text-accent font-medium"
-                        >
-                          <span>{link.label}</span>
-                          <ChevronDown className={`h-3.5 w-3.5 transition-transform ${openMobileTopJobs ? "rotate-180" : ""}`} />
-                        </button>
-                      );
-                    }
-                    return (
-                      <Link
-                        key={link.path}
-                        to={link.path}
-                        onClick={(e) => {
-                          if (link.isExternal) {
-                            e.preventDefault();
-                            window.open(link.path, "_blank");
-                          }
-                        }}
-                        className="text-sm text-primary-foreground/60 px-2 py-1 transition-colors hover:text-accent"
-                      >
-                        {link.label}
-                      </Link>
-                    );
-                  })}
-                </div>
-
-                <AnimatePresence>
-                  {openMobileTopJobs && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      className="bg-primary-foreground/5 py-1 border-t border-b border-primary-foreground/15 overflow-hidden"
+                  {topBarLinks.map((link) => (
+                    <Link
+                      key={link.path}
+                      to={link.path}
+                      onClick={(e) => {
+                        if (link.isExternal) {
+                          e.preventDefault();
+                          window.open(link.path, "_blank");
+                        }
+                      }}
+                      className="text-sm text-primary-foreground/60 px-2 py-1 transition-colors hover:text-accent"
                     >
-                      <Link
-                        to="/jobs/teaching-positions"
-                        onClick={() => setMobileOpen(false)}
-                        className="w-full text-left px-4 py-2 text-xs text-primary-foreground/85 hover:bg-primary-foreground/10 hover:text-accent transition-colors flex items-center gap-2"
-                      >
-                        <GraduationCap className="h-4 w-4 flex-shrink-0" />
-                        <span>Teaching Positions List</span>
-                      </Link>
-                      <Link
-                        to="/jobs/non-teaching-positions"
-                        onClick={() => setMobileOpen(false)}
-                        className="w-full text-left px-4 py-2 text-xs text-primary-foreground/85 hover:bg-primary-foreground/10 hover:text-accent transition-colors flex items-center gap-2"
-                      >
-                        <Briefcase className="h-4 w-4 flex-shrink-0" />
-                        <span>Non Teaching 1 to 16 List</span>
-                      </Link>
-                      <Link
-                        to="/jobs/administrative-positions"
-                        onClick={() => setMobileOpen(false)}
-                        className="w-full text-left px-4 py-2 text-xs text-primary-foreground/85 hover:bg-primary-foreground/10 hover:text-accent transition-colors flex items-center gap-2"
-                      >
-                        <Building2 className="h-4 w-4 flex-shrink-0" />
-                        <span>Administrative Positions List</span>
-                      </Link>
-                      <button
-                        onClick={() => {
-                          setMobileOpen(false);
-                          window.open(visitingAdPdf, "_blank");
-                        }}
-                        className="w-full text-left px-4 py-2 text-xs text-primary-foreground/85 hover:bg-primary-foreground/10 hover:text-accent transition-colors flex items-center gap-2"
-                      >
-                        <FileText className="h-4 w-4 flex-shrink-0" />
-                        <span>Visiting Ad</span>
-                      </button>
-                      <button
-                        onClick={() => {
-                          setMobileOpen(false);
-                          window.open(dplAdvertisementPdf, "_blank");
-                        }}
-                        className="w-full text-left px-4 py-2 text-xs text-primary-foreground/85 hover:bg-primary-foreground/10 hover:text-accent transition-colors flex items-center gap-2"
-                      >
-                        <FileText className="h-4 w-4 flex-shrink-0" />
-                        <span>DPL Advertisement</span>
-                      </button>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
               </div>
 
               {mainNavItems.map((item) => (

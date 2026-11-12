@@ -1,17 +1,17 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
-import { 
-  Home, 
-  Utensils, 
-  Dumbbell, 
-  BookOpen, 
-  HeartPulse, 
-  Wifi, 
-  Bus, 
-  Trees, 
-  Camera, 
-  Users, 
+import {
+  Home,
+  Utensils,
+  Dumbbell,
+  BookOpen,
+  HeartPulse,
+  Wifi,
+  Bus,
+  Trees,
+  Camera,
+  Users,
   Trophy,
   Compass
 } from "lucide-react";
@@ -24,45 +24,45 @@ import campus3 from "@/assets/campus-life/3.png";
 import campus4 from "@/assets/campus-life/4.png";
 
 const facilities = [
-  { 
-    icon: Home, 
-    name: "Modern Hostels", 
-    desc: "Separate, secure accommodation for boys and girls with 24/7 power backup, heating systems, and high-speed internet." 
+  {
+    icon: Home,
+    name: "Hostels",
+    desc: "Separate, secure accommodation for boys and girls with 24/7 power backup, heating systems, and high-speed internet."
   },
-  { 
-    icon: BookOpen, 
-    name: "Hilltop Library", 
-    desc: "Our central library offers a vast collection of resources and a peaceful study environment with panoramic mountain views." 
+  {
+    icon: BookOpen,
+    name: "Library",
+    desc: "Our central library offers a vast collection of resources and a peaceful study environment with panoramic mountain views."
   },
-  { 
-    icon: Bus, 
-    name: "Safe Transport", 
-    desc: "A reliable fleet of university buses connecting the campus to Murree, Rawalpindi, and Islamabad for students and staff." 
+  {
+    icon: Bus,
+    name: "Safe Transport",
+    desc: "A reliable fleet of university buses connecting the campus to Murree, Rawalpindi, and Islamabad for students and staff."
   },
-  { 
-    icon: Dumbbell, 
-    name: "Sports & Fitness", 
-    desc: "State-of-the-art indoor sports complex and outdoor courts for cricket, basketball, and badminton." 
+  {
+    icon: Dumbbell,
+    name: "Sports & Fitness",
+    desc: "State-of-the-art indoor sports complex and outdoor courts for cricket, basketball, and badminton."
   },
-  { 
-    icon: Trees, 
-    name: "Nature Trails", 
-    desc: "Unique campus hiking trails through pine forests, offering students a chance to connect with nature between classes." 
+  {
+    icon: Trees,
+    name: "Nature Trails",
+    desc: "Unique campus hiking trails through pine forests, offering students a chance to connect with nature between classes."
   },
-  { 
-    icon: Utensils, 
-    name: "Student Cafeterias", 
-    desc: "Multiple dining facilities serving a variety of hygienic and nutritious meals, from traditional cuisine to quick snacks." 
+  {
+    icon: Utensils,
+    name: "Student Cafeterias",
+    desc: "Multiple dining facilities serving a variety of hygienic and nutritious meals, from traditional cuisine to quick snacks."
   },
-  { 
-    icon: HeartPulse, 
-    name: "Health Services", 
-    desc: "Fully equipped on-campus medical center with resident healthcare professionals and emergency response units." 
+  {
+    icon: HeartPulse,
+    name: "Health Services",
+    desc: "Fully equipped on-campus medical center with resident healthcare professionals and emergency response units."
   },
-  { 
-    icon: Wifi, 
-    name: "Digital Campus", 
-    desc: "Campus-wide high-speed WiFi connectivity and advanced computer labs supporting research and digital learning." 
+  {
+    icon: Wifi,
+    name: "Digital Campus",
+    desc: "Campus-wide high-speed WiFi connectivity and advanced computer labs supporting research and digital learning."
   },
 ];
 
@@ -98,24 +98,24 @@ const CampusLife = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <PageHeader 
-        title="Campus Life" 
+      <PageHeader
+        title="Campus Life"
         subtitle="A vibrant community in the heart of the Murree hills."
         backgroundImage={campus1}
       />
 
       <div className="container-main px-4 sm:px-6 lg:px-8 py-16 space-y-24">
-        
+
         {/* Experience Section */}
         <section className="grid lg:grid-cols-2 gap-12 items-center">
-          <motion.div 
+          <motion.div
             initial={{ x: -50, opacity: 0 }}
             whileInView={{ x: 0, opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
             <h2 className="text-3xl md:text-4xl font-serif text-foreground mb-6 leading-tight">
-              Life Above the Clouds at Kohsar
+              Life at Kohsar University Murree
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed mb-6">
               At Kohsar University Murree, the educational journey extends far beyond the classroom. Situated at an elevation that offers breathtaking views of the Himalayas, our campus provides a unique environment where academic rigour meets natural serenity.
@@ -124,8 +124,8 @@ const CampusLife = () => {
               Whether you're engaging in a spirited debate in our auditorium, conducting research in the hilltop library, or exploring the surrounding pine trails with the Adventure Club, life at Kohsar is an experience of growth, discovery, and community.
             </p>
           </motion.div>
-          
-          <motion.div 
+
+          <motion.div
             initial={{ scale: 0.9, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
             viewport={{ once: true }}
@@ -133,9 +133,9 @@ const CampusLife = () => {
             className="relative"
           >
             <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border-4 border-white/10">
-              <img 
-                src={campus2} 
-                alt="Student Life at Kohsar" 
+              <img
+                src={campus2}
+                alt="Student Life at Kohsar"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -155,8 +155,8 @@ const CampusLife = () => {
               We provide a supportive ecosystem designed to help students excel academically and personally.
             </p>
           </div>
-          
-          <motion.div 
+
+          <motion.div
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
@@ -164,8 +164,8 @@ const CampusLife = () => {
             className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"
           >
             {facilities.map((f) => (
-              <motion.div 
-                key={f.name} 
+              <motion.div
+                key={f.name}
                 variants={itemVariants}
                 className="group p-6 rounded-2xl border border-border bg-card hover:bg-primary/5 hover:border-primary/20 transition-all duration-300"
               >
@@ -181,29 +181,29 @@ const CampusLife = () => {
 
         {/* Visual Showcase */}
         <section className="grid md:grid-cols-2 gap-8">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="aspect-[16/10] rounded-3xl overflow-hidden shadow-lg"
           >
-            <img 
-              src={campus3} 
-              alt="Campus View" 
-              className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" 
+            <img
+              src={campus3}
+              alt="Campus View"
+              className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
             />
           </motion.div>
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
             className="aspect-[16/10] rounded-3xl overflow-hidden shadow-lg"
           >
-            <img 
-              src={campus4} 
-              alt="Academic Environment" 
-              className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" 
+            <img
+              src={campus4}
+              alt="Academic Environment"
+              className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
             />
           </motion.div>
         </section>
