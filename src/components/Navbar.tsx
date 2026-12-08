@@ -70,7 +70,7 @@ const topBarLinks = [
   { label: "Downloads", path: "/downloads" },
   { label: "Jobs", path: "/jobs" },
   { label: "Alumni", path: alumniFormPdf, isExternal: true },
-  { label: "Convocation", path: "https://forms.gle/qqbMMmdCaTJxUMhJ7", isExternal: true },
+  { label: "Convocation", path: "https://forms.gle/ekjyHSZsYerKrb149", isExternal: true },
 ];
 
 const mainNavItems = [

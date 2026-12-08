@@ -9,32 +9,25 @@ import {
 import { Button } from "@/components/ui/button";
 import convocationBanner from "@/assets/home/bg1.png";
 
-const STORAGE_KEY = "kum_convocation_popup_dismissed_v1";
-const FORM_URL = "https://forms.gle/qqbMMmdCaTJxUMhJ7";
+const FORM_URL = "https://forms.gle/ekjyHSZsYerKrb149";
 
 export const ConvocationPopup = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    // Check if the user has already seen/dismissed the popup
-    const isDismissed = localStorage.getItem(STORAGE_KEY);
-    if (!isDismissed) {
-      // Small delay for smooth entrance after page loads
-      const timer = setTimeout(() => {
-        setIsOpen(true);
-      }, 700);
+    // Small delay for smooth entrance when visiting the main page
+    const timer = setTimeout(() => {
+      setIsOpen(true);
+    }, 500);
 
-      return () => clearTimeout(timer);
-    }
+    return () => clearTimeout(timer);
   }, []);
 
   const handleDismiss = () => {
-    localStorage.setItem(STORAGE_KEY, "true");
     setIsOpen(false);
   };
 
   const handleOpenForm = () => {
-    localStorage.setItem(STORAGE_KEY, "true");
     setIsOpen(false);
     window.open(FORM_URL, "_blank", "noopener,noreferrer");
   };
@@ -48,7 +41,7 @@ export const ConvocationPopup = () => {
           2nd Convocation of Kohsar University Murree
         </DialogTitle>
         <DialogDescription className="sr-only">
-          Registration is open until November 25 for the 2nd Convocation of Kohsar University Murree. Click to fill the registration form.
+          Registration is open until 27 November for the 2nd Convocation of Kohsar University Murree. Click to fill the registration form.
         </DialogDescription>
 
         {/* Convocation Poster / Banner */}
@@ -83,7 +76,7 @@ export const ConvocationPopup = () => {
             </p>
             <div className="inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 text-xs font-semibold">
               <Calendar className="w-3.5 h-3.5 shrink-0" />
-              <span>Registration is open until November 25</span>
+              <span>Registration is open until 27 November</span>
             </div>
           </div>
 

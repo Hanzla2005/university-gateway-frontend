@@ -10,7 +10,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
     <>
       <Navbar />
       <main className="pt-12 lg:pt-[6.5rem]">{children}</main>
-      <ConvocationPopup />
+      {isHome && <ConvocationPopup />}
     </>
   );
 };
